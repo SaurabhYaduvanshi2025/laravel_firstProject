@@ -2,63 +2,48 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Registration;
+use App\Http\Requests\RegistrationRequest;
 
 class RegistrationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // 1. Alag Page Par Saara Data Dikhana (Read)
     public function index()
     {
-        //
+        $registrations = Registration::latest()->get();
+        return view('registrations.index', compact('registrations'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // 2. Naya Form Dikhana (Create)
     public function create()
     {
-        //
+        return view('registrations.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    // 3. DB Mein Data Save Karna (Store)
+    public function store(RegistrationRequest $request)
     {
-        //
+        Registration::create($request->validated());
+        return redirect()->route('registrations.index')->with('success', 'Data saved successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    // 4. Edit Form Dikhana (Edit)
+    public function edit(Registration $registration)
     {
-        //
+        return view('registrations.edit', compact('registration'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    // 5. DB Mein Data Update Karna (Update)
+    public function update(RegistrationRequest $request, Registration $registration)
     {
-        //
+        $registration->update($request->validated());
+        return redirect()->route('registrations.index')->with('success', 'Data updated successfully!');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    // 6. DB Se Data Delete Karna (Delete)
+    public function destroy(Registration $registration)
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        $registration->delete();
+        return redirect()->route('registrations.index')->with('success', 'Data deleted successfully!');
     }
 }
