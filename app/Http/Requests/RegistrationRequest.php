@@ -12,7 +12,7 @@ class RegistrationRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -20,10 +20,20 @@ class RegistrationRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
+
     public function rules(): array
-    {
-        return [
-            //
-        ];
-    }
+{
+    $id = $this->route('registration')?->id;
+
+    return [
+        'name' => 'required|string|max:100',
+        'surname' => 'required|string|max:100',
+        'age' => 'required|integer|min:1|max:120',
+        'email' => 'required|email|unique:registrations,email,' . $id,
+        'gender' => 'required|string',
+        'mobile' => 'required|string|max:15',
+        'address' => 'required|string',
+        'comment' => 'nullable|string',
+    ];
+}
 }

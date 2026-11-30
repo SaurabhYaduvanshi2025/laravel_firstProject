@@ -1,4 +1,11 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegistrationController;
+
+Route::get('/', function () {
+    return redirect()->route('registrations.create');
+});
 
 Route::controller(RegistrationController::class)->prefix('registrations')->name('registrations.')->group(function () {
     Route::get('/', 'index')->name('index');
