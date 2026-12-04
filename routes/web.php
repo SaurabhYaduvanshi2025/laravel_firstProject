@@ -14,4 +14,4 @@ Route::controller(RegistrationController::class)->prefix('registrations')->name(
     Route::get('/{registration}/edit', 'edit')->name('edit');
     Route::put('/{registration}', 'update')->name('update');
     Route::delete('/{registration}', 'destroy')->name('destroy');
-});
+}); 
