@@ -1,17 +1,27 @@
 <?php
 
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RegistrationController;
 
 Route::get('/', function () {
-    return redirect()->route('registrations.create');
+    return view('welcome');
 });
 
-Route::controller(RegistrationController::class)->prefix('registrations')->name('registrations.')->group(function () {
-    Route::get('/', 'index')->name('index');
-    Route::get('/create', 'create')->name('create');
-    Route::post('/', 'store')->name('store');
-    Route::get('/{registration}/edit', 'edit')->name('edit');
-    Route::put('/{registration}', 'update')->name('update');
-    Route::delete('/{registration}', 'destroy')->name('destroy');
-}); 
+Route::get('/api-get', function () {
+    $response = Http::get('https://jsonplaceholder.typicode.com/users/1');
+
+    return $response->json();
+});
+
+Route::get('/api-post', function () {
+    $response = Http::post('https://jsonplaceholder.typicode.com/posts', [
+        'title'  => 'Saurabh Laravel Practice',
+        'body'   => 'HTTP Client se data send ho raha hai',
+        'userId' => 1,
+    ]);
+
+    return [
+        'status' => $response->status(),
+        'reply'  => $response->json(),
+    ];
+});
