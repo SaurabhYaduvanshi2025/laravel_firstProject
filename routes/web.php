@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
@@ -24,4 +25,8 @@ Route::get('/api-post', function () {
         'status' => $response->status(),
         'reply'  => $response->json(),
     ];
+});
+
+Route::get('/all-leads', function () {
+    return DB::table('leads')->get();
 });
