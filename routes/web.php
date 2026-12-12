@@ -30,3 +30,11 @@ Route::get('/api-post', function () {
 Route::get('/all-leads', function () {
     return DB::table('leads')->get();
 });
+
+use App\Http\Controllers\LeadController;
+
+Route::get('/leads', [LeadController::class, 'index'])->name('leads.index');
+Route::post('/leads', [LeadController::class, 'store'])->name('leads.store');
+Route::put('/leads/{id}', [LeadController::class, 'update'])->name('leads.update');
+Route::delete('/leads/{id}', [LeadController::class, 'destroy'])->name('leads.destroy');
+
