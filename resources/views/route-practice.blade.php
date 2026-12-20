@@ -15,7 +15,7 @@
 </head>
 <body>
 
-    <h2>Practice: Route::match() vs Route::any()</h2>
+    <h2>Practice: Route:match() vs Route::any()</h2>
 
     <!-- PART 1: Route::match(['get', 'post']) Test -->
     <div class="box">
