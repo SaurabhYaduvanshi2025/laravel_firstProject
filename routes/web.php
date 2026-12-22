@@ -21,3 +21,14 @@ Route::get('/change-lang/{locale}', function ($locale) {
     }
     return back(); // Wapas usi page par bhej do
 });
+
+Route::get('/advanced-lang', function () {
+    return view('advanced-lang');
+});
+
+Route::get('/switch-lang/{locale}', function ($locale) {
+    if (in_array($locale, ['en', 'hi', 'ko', 'ur'])) {
+        session(['locale' => $locale]);
+    }
+    return back();
+})->name('lang.switch');

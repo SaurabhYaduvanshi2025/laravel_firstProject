@@ -1,7 +1,9 @@
 <?php
-
-return[
-    'title' => 'Hamari Website per aapka Swagat Hai',
-    'desc'  =>  'Aap abhi ye page Hindi mein dekh rahe hain.',
-    'button' => 'Switch to English',
+return [
+    'dir' => 'ltr',
+    'title' => 'हमारे ग्लोबल स्टोर में आपका स्वागत है',
+    'greeting' => 'नमस्ते, :name!',
+    'desc' => 'नीचे दिए गए ड्रॉपडाउन से अपनी पसंदीदा भाषा चुनें।',
+    'cart' => '{0} आपका कार्ट खाली है|{1} आपके कार्ट में :count आइटम है|[2,*] आपके कार्ट में :count आइटम हैं',
+    'btn' => 'अभी देखें',
 ];
