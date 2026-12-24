@@ -15,7 +15,7 @@
 <body>
 
 <div class="card">
-    <!-- 1. Dropdown Language Switcher -->
+    <!-- 1. Dropdown Language Switcher and Language System  -->
     <select onchange="window.location.href='/switch-lang/' + this.value">
         <option value="en" {{ app()->getLocale() == 'en' ? 'selected' : '' }}>English</option>
         <option value="hi" {{ app()->getLocale() == 'hi' ? 'selected' : '' }}>हिन्दी (Hindi)</option>
